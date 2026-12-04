@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexible Box</title>
+    <style>
+        div.container{
+            background-color: lightsalmon;
+            display: flex;
+            flex-flow: row nowrap;
+        }
+
+        div.items{
+            background-color: lightskyblue;
+            border: 1px solid black;
+            text-align: center;
+            flex-basis: 200px;
+        }
+
+        div#cxA{
+            flex-shrink: 1; /* Vai diminuir o item. No caso, 0 é que não vai diminuir, 1 vai diminuir proporcionalmente conforme diminui e 2 ou acima disso, é que ele vai diminuir do dobro do item seguinte ou atrás caso seja o último. Se for prqa ele dobrar 0, ele nem vai diminuir.
+            OBS: Você só vai conseguir ver a diferença se diminuir a tela ou o conteúdo dentro, no caso do item, ele tem que estar menor na tela ou no conteiner.*/
+            flex-grow: 1; /* "flex-grow" já vai ser o contrário de "shrink", no caso, ele vai aumentar e as regras funcionam exatamente como o "flex-shrink".*/
+        }
+
+        div#cxB{
+            flex-shrink: 0;
+            flex-grow: 2;
+        }
+
+        div#cxC{
+            flex-shrink: 2;
+            flex-grow: 1;
+        }
+
+        div#cxD{
+            flex-shrink: 0;
+            flex-grow: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="items" id="cxA">A</div>
+        <div class="items" id="cxB">B</div>
+        <div class="items" id="cxC">C</div>
+        <div class="items" id="cxD">D</div>
+    </div>
+</body>
+</html>
