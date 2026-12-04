@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexible Box</title>
+    <style>
+        div.container{
+            background-color: lightsalmon;
+            display: flex;
+            flex-flow: row nowrap;
+        }
+
+        div.items{
+            background-color: lightskyblue;
+            border: 1px solid black;
+            text-align: center;
+            flex-basis: 200px;
+        }
+
+        div#cxA{
+            flex: 1 1 auto; /* Abreviação do flex-box. No caso a ordem é "flex-grow", "flex-shrink" e "flex-basis". A W3C recomenda que seja utilizado essa abreviação.
+            
+            Essa abreviação tem uma abreviação ainda menor que apenas colocando "auto", ele já entende que é 1 1 auto.
+            */
+        }
+
+        div#cxB{
+            flex: initial; /* Esse vai fazer com que o "flex-shrink" fique com 1 e o "flex-grow" vai ficar 0. Já o "flex-basis" vai ficar em auto.*/
+        }
+
+        div#cxC{
+            flex-shrink: 2;
+            flex-grow: 1;
+        }
+
+        div#cxD{
+            flex: none; /* Tipo aqui um exemplo: aqui o "none", funciona com 0 0 auto que no caso, ele não vai nem diminuir nem aumentar, mantendo o tamanho normal.*/
+            
+            /*Existe outra propriedade que é o 3 e apenas. Ela vai fazer o "flex" ficar com 3 1 auto.*/
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="items" id="cxA">A</div>
+        <div class="items" id="cxB">B</div>
+        <div class="items" id="cxC">C</div>
+        <div class="items" id="cxD">D</div>
+    </div>
+</body>
+</html>
